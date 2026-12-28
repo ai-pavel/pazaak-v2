@@ -1,0 +1,101 @@
+object FormMess: TFormMess
+  Left = 508
+  Top = 116
+  BorderIcons = []
+  BorderStyle = bsToolWindow
+  Caption = 'Пазааk'
+  ClientHeight = 144
+  ClientWidth = 400
+  Color = 14215660
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clBlack
+  Font.Height = -11
+  Font.Name = 'Tahoma'
+  Font.Style = [fsBold]
+  OldCreateOrder = False
+  Position = poMainFormCenter
+  OnHide = FormHide
+  OnShow = FormShow
+  PixelsPerInch = 96
+  TextHeight = 13
+  object shp_Avat: TShape
+    Left = 16
+    Top = 24
+    Width = 66
+    Height = 66
+  end
+  object lbl_Msg_s: TLabel
+    Left = 89
+    Top = 25
+    Width = 101
+    Height = 13
+    Alignment = taCenter
+    Caption = 'текст сообщения'
+    Color = 14215660
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clSilver
+    Font.Height = -11
+    Font.Name = 'Tahoma'
+    Font.Style = [fsBold]
+    ParentColor = False
+    ParentFont = False
+    Transparent = True
+    WordWrap = True
+  end
+  object lbl_Msg_t: TLabel
+    Left = 88
+    Top = 24
+    Width = 101
+    Height = 13
+    Alignment = taCenter
+    Caption = 'текст сообщения'
+    Color = 14215660
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clNavy
+    Font.Height = -11
+    Font.Name = 'Tahoma'
+    Font.Style = [fsBold]
+    ParentColor = False
+    ParentFont = False
+    Transparent = True
+    WordWrap = True
+  end
+  object img_Avat: TImage
+    Left = 17
+    Top = 25
+    Width = 64
+    Height = 64
+  end
+  object btn_Ok: TButton
+    Left = 150
+    Top = 104
+    Width = 100
+    Height = 24
+    Caption = 'Ok'
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clBlack
+    Font.Height = -11
+    Font.Name = 'Tahoma'
+    Font.Style = [fsBold]
+    ParentFont = False
+    TabOrder = 0
+    OnClick = btn_okClick
+  end
+  object btn_Cancel: TButton
+    Left = 275
+    Top = 104
+    Width = 100
+    Height = 24
+    Caption = 'Отмена'
+    Enabled = False
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clBlack
+    Font.Height = -11
+    Font.Name = 'Tahoma'
+    Font.Style = [fsBold]
+    ParentFont = False
+    TabOrder = 1
+    Visible = False
+    OnClick = btn_cancelClick
+  end
+end

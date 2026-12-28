@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Сыграйте в классическую версию Пазаака в браузере. Четыре режима и оригинальное оформление 2005 года.">
+<link rel="canonical" href="https://ai-pavel.github.io/pazaak-v2/pazaak-v1/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Пазаак · Классическая версия">
+<meta property="og:description" content="Сыграйте в классическую версию Пазаака в браузере. Четыре режима и оригинальное оформление 2005 года.">
+<meta property="og:url" content="https://ai-pavel.github.io/pazaak-v2/pazaak-v1/">
+<meta property="og:image" content="https://ai-pavel.github.io/pazaak-v2/assets/social-preview.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Pazaak · Smuggler’s Moon — three cards totaling 20 against a moonlit skyline">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ai-pavel.github.io/pazaak-v2/assets/social-preview.jpg">
+<meta name="twitter:title" content="Пазаак · Классическая версия">
+<meta name="twitter:description" content="Сыграйте в классическую версию Пазаака в браузере. Четыре режима и оригинальное оформление 2005 года.">
+<title>Пазаак · Старая Республика</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--gold:#f1cc80;--ice:#92e1da;--edge:#8b7852}
+body{margin:0;font:16px/1.45 system-ui,sans-serif;background:radial-gradient(ellipse at 50% 26%,#293436,#0b1012 58%,#050709) fixed;color:#f0eee8;min-height:100svh;display:grid;place-items:center}
+#shell{width:min(960px,96vw,121vh);margin:auto;padding:10px 0}
+nav,footer,.row{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px}
+nav{justify-content:space-between;margin-bottom:10px}
+footer{margin-top:10px}
+button,select,input,nav a{color:#fff;font:inherit;font-weight:550;cursor:pointer;border:1px solid var(--edge);border-radius:5px;background:linear-gradient(#242827,#0d1112);padding:.48em 1em;touch-action:manipulation}
+nav a{text-decoration:none}
+nav a:hover,nav a:focus-visible,button:hover,button:focus-visible,button[aria-pressed=true]{color:var(--gold);border-color:var(--gold);box-shadow:0 0 12px #eabc632c}
+button:disabled{cursor:default;opacity:.48}
+nav a,nav button,footer button{font-size:14px;padding:7px 13px}
+.primary{color:#171813;background:linear-gradient(#ffe2a4,#d4aa61);border-color:#efd19b}
+.primary:hover,.primary:focus-visible{background:#ffdf99;color:#100d0a}
+main{position:relative;isolation:isolate;container-type:inline-size;overflow:hidden;border-radius:10px;box-shadow:0 16px 54px #0009;outline:1px solid #86734c;background:#090f11}
+.home,.table{aspect-ratio:734/550;background-size:100% 100%}
+.home{background-image:linear-gradient(transparent 40%,#060e12ac 83%,#0007),var(--BG_MENU);display:flex;flex-direction:column;align-items:center;padding-top:35%}
+.home button{width:52%;font-size:2.15cqw;letter-spacing:.03em;padding:.45em;margin-top:1cqw}
+.balance{font-size:2.15cqw;font-weight:600;text-shadow:0 1px 3px black;display:flex;gap:4cqw;margin-bottom:.6cqw}
+b,h2,h1{color:var(--gold)}
+i{font-style:normal;color:var(--ice)}
+.table{background-image:var(--BG_GAME);position:relative;font-size:1.85cqw;font-weight:650}
+.table>*{position:absolute;display:flex;align-items:center;justify-content:center;white-space:nowrap}
+.table button{font-size:1.72cqw;padding:0;border-radius:.45cqw;background:#080b0b}
+.table .score{font-size:2.5cqw;color:var(--gold)}
+.table .danger{color:#ff806a}
+.card,.table .card,.table .flip{background:var(--art) center/100% 100% no-repeat;border:none;color:white;text-shadow:0 1px 3px #000;font-weight:700}
+.card,.table .card{padding:0 0 1.55cqw;font-size:2.15cqw}
+.table .card:disabled{opacity:1}
+.card:not(:disabled):is(button):hover,.card.chosen,.flip:hover{outline:2px solid var(--ice);filter:brightness(1.14)}
+.panel{text-align:center;padding:3% 6%;min-height:72cqw;background:linear-gradient(130deg,#192328,#080c0d)}
+h1,h2{letter-spacing:.04em;margin:.35em 0 .7em}
+.panel p{margin:.75em 0}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:0 5%;font-variant-numeric:tabular-nums;margin:1em auto}
+.line{display:flex;justify-content:space-between;align-items:center;padding:.42em;border-bottom:1px solid #455355;gap:5px}
+.me{color:var(--ice);font-weight:700}
+.cards{display:grid;grid-template-columns:repeat(6,1fr);max-width:620px;gap:1.3cqw;margin:1em auto}
+.cards button{width:100%;aspect-ratio:60/74;font-size:min(3cqw,21px);border-radius:5px}
+dialog{color:#eee;background:#10191b;border:1px solid var(--edge);border-radius:10px;width:min(92vw,585px);text-align:center;padding:22px}
+dialog::backdrop{background:#000b}
+#info{white-space:pre-line;text-align:left;overflow-wrap:anywhere;margin:1.2em 0}
+#notice{color:var(--gold);text-align:center}
+.mobile{display:none}
+@media(max-width:650px) and (orientation:portrait){
+#shell{width:98vw}
+.home{aspect-ratio:auto;min-height:106cqw;background-size:100% 100%,100% auto;background-position:top;background-repeat:no-repeat;padding-top:38%}
+.home button{font-size:3.6cqw;width:81%;margin:1.1cqw 0;padding:.55em}
+.balance{font-size:3.6cqw}
+nav a,nav button,footer button{font-size:13px;padding:8px}
+.panel{padding:4%;font-size:14px}
+.cols{grid-template-columns:1fr}
+.mobile{display:flex;padding:10px 5px;background:#111b1d;flex-wrap:wrap;gap:6px;justify-content:center}
+.mobile button{font-size:14px;padding:10px}
+}
+</style>
+<div id="shell">
+<nav><button data-do="home">‹ Меню</button><div class="row"><button data-do="sound" id="sound">Звук</button><button data-do="music" id="music">Музыка</button></div></nav>
+<main id="view"><div class="panel"><h1>Пазаак</h1>Подготовка колоды…</div></main>
+<footer><button data-do="deck">Колода</button><button data-do="stats">Статистика</button><button data-do="rules">Правила</button><button data-do="about">О программе</button></footer>
+<div role="status" id="notice"></div>
+</div>
+<dialog id="modal"><h2 id="heading"></h2><div id="info"></div><form method="dialog"><button>Закрыть</button></form></dialog>
+<script>
+const assets=__ASSETS__;
+__RUNTIME__
+__APP__
+</script></html>

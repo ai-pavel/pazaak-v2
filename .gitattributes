@@ -1,0 +1,6 @@
+/index.html -diff linguist-generated=true
+/pazaak-v1/index.html -diff linguist-generated=true
+/recovery/forms/*.dfm linguist-generated=true
+/icon-*.png linguist-generated=true
+/sw.js linguist-generated=true
+/manifest.webmanifest linguist-generated=true
