@@ -1,7 +1,7 @@
 // Each deployment has its own cache, including sites hosted under a subpath.
 const scope = self.registration.scope;
 const prefix = 'pazaak-v2:' + scope + ':';
-const cacheName = prefix + 'dac91add264b0f18d01f';
+const cacheName = prefix + '9e1939111d26a0b503ef';
 const files = ['index.html','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'];
 const urls = files.map(path => new URL(path,scope).href);
 

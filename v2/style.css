@@ -143,11 +143,6 @@ body:not([data-page=home]) .scene:after{background:#08090dde}
 }
 @media(max-width:380px){#volume{display:none}.links svg{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-@media(min-width:721px) and (max-height:820px){
-header,footer{padding:9px 0}
-main{padding:1vh 0 2vh}
-
-}
 @media(max-width:720px) and (orientation:landscape){
 body[data-page=home] main{padding-top:20px}
 .scene{background-size:cover}
@@ -215,4 +210,54 @@ body[data-page=home] main{padding-top:20px}
 .heading strong,.vs{font-size:15px}
 .vs{gap:10px}
 .playbar button{width:100%;font-size:16px;padding:10px}
+}
+
+/* Keep the desktop controls in view as browser zoom reduces the viewport. */
+@media(min-width:721px){
+  .home{max-width:max(310px,calc(100svh - 190px))}
+}
+@media(min-width:721px) and (max-height:960px){
+  header,footer{padding-block:clamp(3px,calc(4svh - 23px),14px)}
+  main{padding-block:6px}
+  .panel{padding-block:clamp(12px,calc(8svh - 43px),32px)}
+  .panel h2{margin-bottom:10px}
+  .panel p{margin-block:12px}
+  .columns .line{padding-block:clamp(2px,calc(3svh - 17px),10px)}
+  .collection{margin-block:16px}
+}
+@media(min-width:721px) and (max-height:800px){
+  .collection{width:min(100%,calc(100svh - 80px));grid-template-columns:repeat(8,1fr);gap:8px}
+  .collection .card{font-size:2.65cqw;padding-bottom:1.1cqw}
+  .columns .participant .avatar{width:clamp(27px,calc(6svh - 8px),36px)}
+  .panel .opponent{display:inline-flex;margin:0 18px 0 0;vertical-align:middle}
+  .panel>.primary{margin-top:4px}
+  .cup{--step:clamp(80px,calc(25svh - 82px),108px);padding-block:10px}
+  .heading h2{font-size:30px}
+  .heading{padding-bottom:8px}
+  .playbar{padding-top:8px}
+  .tree{margin:40px 0 4px}
+  .duel>div{height:calc(var(--step)/2 - 6px)}
+  .empty>div{height:28px}
+  .vs{margin-top:2px}
+}
+@media(min-width:721px) and (max-height:680px){
+  .extras{margin-top:.6em}
+  .panel{padding-block:9px}
+  .panel h2{font-size:28px;margin-bottom:6px}
+  .panel p{margin-block:8px}
+  .rivals,.collection{margin-block:10px}
+  .rival{padding:3px}
+  .rival .avatar,.roster .avatar{width:32px}
+  .actions button{padding:.5em .8em}
+}
+
+@media(min-width:721px) and (max-height:630px){
+  .cup{--step:clamp(68px,calc(25svh - 65px),80px);padding-block:6px}
+  .cup .avatar{width:24px}
+  .duel>div{font-size:14px}
+  .playbar>div{display:flex;align-items:center;gap:16px}
+  .playbar button{padding:6px 24px}
+  .heading h2{font-size:24px}
+  .tree{margin:31px 0 0}
+  .round h3{top:-26px}
 }
