@@ -11,6 +11,7 @@ import zipfile
 here = Path(__file__).resolve().parent
 root = here.parent
 site = root / '_site'
+out = root / 'site'         # the checked-in site that Pages publishes
 res = root / 'Pazaak.app/Contents/Resources'
 art = root / 'recovery/bitmaps'
 
@@ -40,27 +41,27 @@ page = (read('page.html').replace('__STYLE__',read('style.css'))
         .replace('__APP__',read('icons.js')+'\n'+read('app.js'))
         .replace('__RUNTIME__',read('../web/runtime.js'))
         .replace('__ASSETS__',json.dumps(payload,ensure_ascii=False)))
-(root/'index.html').write_text(page,encoding='utf8')
-classic = root/'pazaak-v1/index.html'
+(out/'index.html').write_text(page,encoding='utf8')
+classic = out/'pazaak-v1/index.html'
 classic.parent.mkdir(exist_ok=True)
 original = read('../Pazaak.html')
 assert '<nav>' in original
 classic.write_text(original.replace('<nav>', '<nav data-return="../index.html">',1),encoding='utf8')
 (site/'pazaak-v1').mkdir(parents=True,exist_ok=True)
 pwa = ['manifest.webmanifest']
-shutil.copyfile(here/'manifest.webmanifest',root/'manifest.webmanifest')
+shutil.copyfile(here/'manifest.webmanifest',out/'manifest.webmanifest')
 for size in (180,192,512):
     name = f'icon-{size}.png'
     subprocess.run(['magick','MSVG:'+str(here/'icon.svg'),'-resize',f'{size}x{size}',
-                    '-strip','PNG24:'+str(root/name)],check=True)
+                    '-strip','PNG24:'+str(out/name)],check=True)
     pwa.append(name)
 revision = hashlib.sha256(page.encode('utf8'))
 for name in pwa:
-    revision.update((root/name).read_bytes())
+    revision.update((out/name).read_bytes())
 worker = read('sw.js').replace('__REVISION__',revision.hexdigest()[:20])
-(root/'sw.js').write_text(worker,encoding='utf8')
+(out/'sw.js').write_text(worker,encoding='utf8')
 (site/'assets').mkdir(exist_ok=True)
 with zipfile.ZipFile(root/'Pazaak-V2.zip','w',zipfile.ZIP_DEFLATED) as archive:
     for rel in ['index.html','pazaak-v1/index.html','sw.js','assets/social-preview.jpg',*pwa]:
-        shutil.copyfile(root/rel,site/rel)
+        shutil.copyfile((root if rel.startswith('assets/') else out)/rel,site/rel)
         archive.write(site/rel,rel)

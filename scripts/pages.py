@@ -7,6 +7,7 @@ import struct
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / '_site'
+BUILT = ROOT / 'site'        # the checked-in output of v2/build.py
 BASE = 'https://ai-pavel.github.io/pazaak-v2/'
 COVER = 'assets/social-preview.jpg'
 
@@ -20,14 +21,14 @@ class Meta(HTMLParser):
             self.tags[values.get('property',values.get('name'))] = values.get('content')
 
 def stage():
-    manifest = json.loads((ROOT/'manifest.webmanifest').read_text())
+    manifest = json.loads((BUILT/'manifest.webmanifest').read_text())
     assert manifest['start_url'] == './index.html'
     files = ['index.html','pazaak-v1/index.html','sw.js','manifest.webmanifest',COVER,
              'icon-180.png','icon-192.png','icon-512.png']
     for rel in files:
         dst=SITE/rel
         dst.parent.mkdir(parents=True,exist_ok=True)
-        shutil.copyfile(ROOT/rel,dst)
+        shutil.copyfile((ROOT if rel==COVER else BUILT)/rel,dst)
     for rel in files[:2]:
         page=(SITE/rel).read_text()
         parser=Meta()

@@ -43,7 +43,7 @@ wasm: $(WASM)
 web: $(HTML)
 
 $(BIN): $(wildcard native/*.swift) native/build.sh native/resources.py native/Info.plist \
-        mus_a_503.mp3 recovery/Readme-2005.txt $(FORMS) $(ART)
+        assets/mus_a_503.mp3 recovery/Readme-2005.txt $(FORMS) $(ART)
 	bash native/build.sh
 
 $(WASM): $(CORE) web/Bridge.swift web/compile.sh
@@ -85,19 +85,19 @@ test-web: web
 .PHONY: v1 v2 site run-v1 run-v2 serve-v1 serve-v2 test-v2
 
 v1: web
-v2 site: index.html
+v2 site: site/index.html
 run-v1: v2
-	open pazaak-v1/index.html
+	open site/pazaak-v1/index.html
 run-v2: v2
-	open index.html
+	open site/index.html
 
 PWA_FILES := manifest.webmanifest sw.js icon-180.png icon-192.png icon-512.png
 SITE_FILES := assets/social-preview.jpg index.html pazaak-v1/index.html $(PWA_FILES)
-V2_OUTPUTS := pazaak-v1/index.html $(PWA_FILES) $(addprefix _site/,$(SITE_FILES)) Pazaak-V2.zip
+V2_OUTPUTS := $(addprefix site/,pazaak-v1/index.html $(PWA_FILES)) $(addprefix _site/,$(SITE_FILES)) Pazaak-V2.zip
 ifneq ($(words $(wildcard $(V2_OUTPUTS))),$(words $(V2_OUTPUTS)))
-.PHONY: index.html
+.PHONY: site/index.html
 endif
-index.html: $(HTML) assets/social-preview.jpg v2/manifest.webmanifest v2/sw.js v2/icon.svg v2/build.py v2/page.html v2/style.css v2/app.js v2/icons.js v2/assets/lounge.png v2/assets/Smuggler's\ Moon.mp3 $(wildcard recovery/bitmaps/NPC_*.bmp) recovery/bitmaps/PLR_AVAT_01.bmp
+site/index.html: $(HTML) assets/social-preview.jpg v2/manifest.webmanifest v2/sw.js v2/icon.svg v2/build.py v2/page.html v2/style.css v2/app.js v2/icons.js v2/assets/lounge.png v2/assets/Smuggler's\ Moon.mp3 $(wildcard recovery/bitmaps/NPC_*.bmp) recovery/bitmaps/PLR_AVAT_01.bmp
 	python3 v2/build.py
 
 serve-v2 serve: v2

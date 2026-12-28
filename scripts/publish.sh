@@ -16,9 +16,8 @@ if ! git rev-parse --verify HEAD >/dev/null 2>&1; then
     git read-tree FETCH_HEAD
     git diff --quiet || { echo 'Working files differ from the bundle. Review them before committing.' >&2; exit 1; }
   else
-    git add .github .gitignore .gitattributes README.md Makefile Pazaak-Terminal.command \
-      assets docs native recovery scripts web v2 mus_a_503.mp3 index.html pazaak-v1 \
-      manifest.webmanifest sw.js icon-{180,192,512}.png
+    git add .github .gitignore .gitattributes README.md Makefile \
+      assets docs native recovery scripts site web v2
   fi
   git commit -m "Bring Pazaak to macOS and the web with two playable editions"
 fi

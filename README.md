@@ -96,7 +96,7 @@ before the browser allows it to start.
 
 ## Run locally
 
-Open `index.html` in a modern browser, or serve the checked-in site with
+Open `site/index.html` in a modern browser, or serve the checked-in site with
 Python 3.9 or newer and Make.
 
 ```sh
@@ -117,8 +117,8 @@ Swift on macOS, see the [WebAssembly setup](web/README.md) and
 | `make test-v2` | Run a browser simulation of the remaster with Node.js and jsdom 23 |
 
 GitHub Actions deploys the checked-in site on pushes to `main`. After
-editing the source, run `make v2` and commit the updated HTML, icons,
-manifest and service worker alongside the source.
+editing the source, run `make v2` and commit the updated `site/` (HTML, icons,
+manifest and service worker) alongside the source.
 
 ## Project map
 
@@ -126,6 +126,7 @@ manifest and service worker alongside the source.
 - [web/](web/) — Swift–JavaScript bridge and classic interface
 - [v2/](v2/) — remastered interface, soundtrack and offline support
 - [recovery/](recovery/) — recovered Delphi forms, selected graphics and reconstruction notes
+- [site/](site/) — the built, self-contained site that GitHub Pages publishes
 - [2005 player guide](recovery/Readme-2005.txt) — original Russian instructions
 - [Sabacc Tournament](https://github.com/ai-pavel/sabacc-v2) — another card game from the same era
 

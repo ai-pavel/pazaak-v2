@@ -11,7 +11,7 @@ for f in res.glob('PZ_*.bmp'):
     payload[f.stem[3:]]='data:image/png;base64,'+b64(png)
 for f in res.glob('*.wav'):
     if f.stem!='mus_a_503':payload[f.stem]='data:audio/wav;base64,'+b64(f.read_bytes())
-track=(root/'mus_a_503.mp3').read_bytes()
+track=(root/'assets/mus_a_503.mp3').read_bytes()
 if track.startswith(b'RIFF'):track=track[8+struct.unpack_from('<I',track,4)[0]:]
 payload['music']='data:audio/mpeg;base64,'+b64(track)
 page=(here/'page.html').read_text().replace('__RUNTIME__',(here/'runtime.js').read_text()).replace('__APP__',(here/'app.js').read_text()).replace('__ASSETS__',json.dumps(payload,ensure_ascii=False))

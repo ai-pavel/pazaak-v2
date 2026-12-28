@@ -1,5 +1,5 @@
 const {JSDOM}=require('jsdom'),fs=require('node:fs'),assert=require('node:assert/strict');
-const html=fs.readFileSync(__dirname+'/../index.html','utf8');
+const html=fs.readFileSync(__dirname+'/../site/index.html','utf8');
 async function load(profile,source=html){
  const dom=new JSDOM(source,{url:'https://test.invalid/',runScripts:'dangerously',beforeParse(w){
   Object.assign(w,{TextDecoder,TextEncoder,WebAssembly,Blob,Response,DecompressionStream});
@@ -25,7 +25,7 @@ async function load(profile,source=html){
  const text=()=>d.querySelector('main').textContent;
  assert.match(text(),/Quick play/);
  assert.equal(d.querySelector('footer a').getAttribute('href'),'pazaak-v1/index.html');
- const classic=await load(null,fs.readFileSync(__dirname+'/../pazaak-v1/index.html','utf8'));
+ const classic=await load(null,fs.readFileSync(__dirname+'/../site/pazaak-v1/index.html','utf8'));
  assert.equal(classic.d.querySelector('footer a'),null);
  const nav=()=>classic.d.querySelector('nav').firstElementChild;
  assert.equal(nav().getAttribute('href'),'../index.html');
@@ -48,7 +48,7 @@ async function load(profile,source=html){
  click('install');
  assert.ok(prompted && d.getElementById('install').hidden);
  const remix=fs.readFileSync(__dirname+"/assets/Smuggler's Moon.mp3").toString('base64');
- assert.ok(html.includes(remix) && !fs.readFileSync(__dirname+'/../pazaak-v1/index.html','utf8').includes(remix));
+ assert.ok(html.includes(remix) && !fs.readFileSync(__dirname+'/../site/pazaak-v1/index.html','utf8').includes(remix));
  assert.doesNotMatch(html,/data-do="about"|Special thanks to Revan|Ревану|About\.txt/);
  assert.equal(d.querySelector('[data-do="about"]'),null);
  click('rules');assert.match(d.querySelector('#modal').textContent,/How to play/);click('close');

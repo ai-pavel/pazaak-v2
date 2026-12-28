@@ -17,7 +17,7 @@ for name, data in sounds:
     assert struct.unpack_from("<I",raw,4)[0]+8 == len(raw)
     (out/(name.replace(" ","")+".wav")).write_bytes(raw)
 
-track = Path("mus_a_503.mp3").read_bytes()
+track = Path("assets/mus_a_503.mp3").read_bytes()
 if track.startswith(b"RIFF"):
     start = struct.unpack_from("<I",track,4)[0]+8
     assert track[start-8:start] == b"data\0\0\0\0" and track[start:start+2] == bytes.fromhex("fffb")
