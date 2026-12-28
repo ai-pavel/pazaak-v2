@@ -1,35 +1,35 @@
-# Пазаак для Apple Silicon, версия 0.4
+# Pazaak for Apple Silicon, version 0.4
 
-Закройте старую версию и откройте Pazaak.app в Finder. В главном меню есть четыре режима.
+Quit any older version and open Pazaak.app in Finder. The main menu has four modes. The interface is in Russian, as in 2005; button names are given below with their meaning.
 
-- Быстрая игра проходит без ставок и статистики. «Выбрать колоду» открывает выбор десяти разных карт для новых партий.
-- Партия позволяет выбрать одного из 15 соперников. Нажмите «Стереть» и введите ставку от 1 до 10 000 кредитов в пределах баланса. Ставка списывается сразу, при победе возвращается вдвойне.
-- Чемпионат длится 15 дней. Взнос 1 000 кредитов разрешён в долг. Победа приносит 300, первое место ещё 3 000.
-- Кубок требует 5 000 кредитов. Выиграйте четыре серии до двух побед в каждой, чтобы получить 50 000.
+- Quick play («Быстрая игра») has no stakes and no statistics. «Выбрать колоду» (Choose deck) picks ten different cards for new matches.
+- A match («Партия») lets you pick one of 15 opponents. Press «Стереть» (Clear) and enter a stake of 1 to 10,000 credits within your balance. The stake is taken at once and paid back double on a win.
+- The championship («Чемпионат») lasts 15 days. The 1,000-credit entry may be borrowed. A win brings 300, first place another 3,000.
+- The cup («Кубок») costs 5,000 credits. Win four best-of-three series to collect 50,000.
 
-Партия длится до трёх выигранных сетов. После последнего сета нажмите «Итоги» для расчёта результатов. «Завершить» закрывает итоговую таблицу. Esc или ⌘N открывает меню. Платные режимы можно продолжить с сохранённого хода. В этой версии приостановка доступна и для кубка. Профиль общий для окна и Терминала. Запускайте их по очереди, чтобы не перезаписать прогресс. Путь профиля — ~/Library/Application Support/Pazaak/profile.json.
+A match goes to three won sets. After the last set press «Итоги» (Results) to settle it, and «Завершить» (Finish) closes the results table. Esc or ⌘N opens the menu. Paid modes resume from the saved turn; in this version the cup can be paused too. The window and the Terminal share one profile, so run them one at a time or one will overwrite the other's progress. The profile is at ~/Library/Application Support/Pazaak/profile.json.
 
-Щелчок по карте или клавиши 1–4 разыгрывают карту. Стрелки под ней меняют знак или номинал. Пробел завершает ход, P означает пас. В меню Pazaak доступны главное меню (⌘N), музыка из исходной папки (⌘M) и инструкция 2005 года. В ней описаны и функции оригинала, которые пока не перенесены.
+Click a card or press 1–4 to play it. The arrows under it change its sign or value. Space ends the turn and P stands. The Pazaak menu has the main menu (⌘N), the music from the original folder (⌘M) and the 2005 instructions, which also describe features of the original not yet carried over.
 
-В графической версии музыка и звук изначально включены. Отдельные переключатели внизу главного меню запоминают выбор. Окно «О программе» содержит благодарности из UnitAbout.dfm. В текстовой версии их открывает пункт 6. Текстовый режим работает без звука.
+In the graphical edition music and sound start on. Separate switches at the bottom of the main menu remember the choice. The About window holds the acknowledgments from UnitAbout.dfm; in the text edition item 6 opens them. The text mode has no sound.
 
-Текстовый режим запускается через native/Pazaak-Terminal.command. При отсутствии графического сеанса и дисплея программа выбирает этот режим до вызова NSApplication.shared.
+The text mode starts from native/Pazaak-Terminal.command. Without a graphical session and display the program picks this mode before calling NSApplication.shared.
 
-## Сборка и тесты
+## Build and tests
 
-Из корня проекта на Mac с инструментами Swift, Python 3 и FFmpeg выполните
+From the project root, on a Mac with the Swift tools, Python 3 and FFmpeg, run
 
 ```sh
 ./native/build.sh
 ./Pazaak.app/Contents/MacOS/Pazaak --test
 ```
 
-Сборка использует восстановленные BMP и исходный MP3. Скрипт resources.py извлекает 11 WAV из UnitMain.dfm, пропускает пустой заголовок RIFF перед музыкой и декодирует копию трека в PCM для AVFoundation. Оригинальный файл остаётся без изменений. Локальная подпись ad hoc. Автотесты проверяют игровую логику и чтение BMP. Для визуальной проверки требуется обычный графический сеанс macOS.
+The build uses the recovered BMPs and the original MP3. resources.py extracts 11 WAVs from UnitMain.dfm, skips the empty RIFF header before the music and decodes a copy of the track to PCM for AVFoundation; the original file stays unchanged. The app is signed ad hoc for local use. The self-tests cover the game logic and BMP reading. Checking the visuals needs an ordinary macOS graphical session.
 
-## Связь с кодом 2005 года
+## How it maps to the 2005 code
 
-- Game.swift переносит порядок проверок из recovery/code.asm. В $47895C выбирается случайная незанятая позиция из 40, здесь используется предварительное перемешивание. В $478C59 определены условия паса после раздачи. В $479608 находится цикл ходов, в $477EE2 — приоритет перебора перед девятью картами.
-- Эффекты золотых карт основаны на строках $473044–$4731E0 и фрагментах $479137–$479471. Номиналы сравниваются с положительными значениями 2, 4, 3 и 6.
-- Логика соперника частично восстановлена по $4796D4 и $47A033–$47A0BD. Оценка вариантов, состав колод по умолчанию и чередование первого хода реконструированы. Сравнения с запущенным оригиналом не проводилось.
-- Board.swift использует расположение элементов из UnitMain.dfm. Выбор колоды и управление адаптированы для Mac. Сохранения Windows не изменяются.
-- Modes.swift и Menu.swift реализуют четыре режима по разделу 3 инструкции и обработчикам UnitMain. В коде найдены начальный баланс ($469774), взносы ($476271, $476777), награды ($47B0B8, $47B7A2, $47D8E4). Расписание строится методом вращения. При равенстве побед выше ставится меньший номер участника. Это допущение, как и симуляция встреч, предпочтения соперников и формула рейтинга с весами 10, 50 и 100. Магазина, нескольких профилей, фоновых турниров пока нет.
+- Game.swift follows the order of checks in recovery/code.asm. At $47895C a random free position out of 40 is picked; here the deck is shuffled up front instead. $478C59 sets the conditions for standing after the deal. $479608 holds the turn loop, and $477EE2 gives a bust priority over nine cards.
+- The gold card effects come from the strings at $473044–$4731E0 and the fragments at $479137–$479471. Values are compared with the positive 2, 4, 3 and 6.
+- The opponent logic is partly recovered from $4796D4 and $47A033–$47A0BD. The scoring of options, the default decks and the alternation of the first move are reconstructed; they have not been compared with the running original.
+- Board.swift uses the element layout of UnitMain.dfm. Deck choice and controls are adapted for the Mac. Windows saves are left alone.
+- Modes.swift and Menu.swift implement the four modes from section 3 of the instructions and the UnitMain handlers. The code gave the starting balance ($469774), the entry fees ($476271, $476777) and the prizes ($47B0B8, $47B7A2, $47D8E4). The schedule is a round robin by rotation; on equal wins the lower participant number ranks higher. That is an assumption, as are the simulated matches, the opponents' preferences and the rating formula with weights 10, 50 and 100. The shop, multiple profiles and background tournaments are not there yet.
