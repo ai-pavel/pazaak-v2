@@ -113,9 +113,8 @@ Swift on macOS, see the [WebAssembly setup](web/README.md) and
 | `make run-v2` / `make run-v1` | Build and open a browser edition on macOS |
 | `make run` / `make console` | Launch the native Mac app or terminal edition |
 | `make build` | Rebuild the Mac app, WebAssembly and both browser editions |
-| `make test` | Test the Swift engine and compare native and WebAssembly turns |
-| `make test-pages` | Stage the site and check the manifest and offline cache with Node.js |
-| `make test-ui test-v2 test-storage` | Run browser simulations with Node.js and jsdom 23 |
+| `make test` | Test the Swift engine and check the web build against its ZIP |
+| `make test-v2` | Run a browser simulation of the remaster with Node.js and jsdom 23 |
 
 GitHub Actions deploys the checked-in site on pushes to `main`. After
 editing the source, run `make v2` and commit the updated HTML, icons,

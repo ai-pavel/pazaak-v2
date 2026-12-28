@@ -19,10 +19,4 @@ python3 web/build.py
 
 ## Проверки
 
-Для сравнения нативной логики с WebAssembly нужны Swift и Node.js 22+. Для проверки HTML дополнительно нужен jsdom 23, доступный через Node.js. Этот тест подменяет проигрывание звука и открытие системного диалога. Он проверяет разметку и действия без отрисовки пикселей.
-
-```sh
-swiftc native/Game.swift native/Modes.swift web/Compare.swift -o "$TMPDIR/paz-compare"
-node web/compare.cjs "$TMPDIR/paz-compare"
-node web/test.cjs
-```
+`make test` проверяет движок Swift и то, что Pazaak.html совпадает с файлом в Pazaak-Web.zip. Интерфейс переиздания проверяет `make test-v2` (нужны Node.js 22+ и jsdom 23).

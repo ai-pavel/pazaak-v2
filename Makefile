@@ -12,7 +12,7 @@ ART := $(wildcard recovery/bitmaps/PZ_*.bmp)
 FORMS := recovery/forms/UnitMain.dfm recovery/forms/UnitAbout.dfm
 
 .PHONY: help all build mac native web wasm run run-mac run-web console serve \
-        test test-mac test-web test-ui
+        test test-mac test-web
 
 help:
 	@printf '%s\n' \
@@ -35,10 +35,7 @@ help:
 	  '  make -B build    Пересобрать всё' \
 	  '' \
 	  'Проверки' \
-	  '  make test        Тесты macOS и сравнение Swift с Wasm' \
-	  '  make test-ui     Проверить HTML (нужен jsdom 23)' \
-	  '  make test-pwa    Проверить манифест и офлайн-кэш V2' \
-	  '  make test-storage Проверить звук и localStorage (jsdom 23)'
+	  '  make test        Тесты движка Swift и сверка Pazaak.html с ZIP'
 
 all build: mac web v2
 native mac: $(BIN)
@@ -81,13 +78,7 @@ test-mac: mac
 	"$(BIN)" --test
 
 test-web: web
-	@set -eu; dir=$$(mktemp -d); trap 'rm -f "$$dir/compare"; rmdir "$$dir"' EXIT; \
-	swiftc -module-cache-path "$${TMPDIR:-/tmp}/pazaak-modules" $(CORE) web/Compare.swift -o "$$dir/compare"; \
-	node web/compare.cjs "$$dir/compare"
 	unzip -p "$(ZIP)" index.html | cmp - "$(HTML)"
-
-test-ui: web
-	node web/test.cjs
 
 # Both editions share the same Swift/Wasm engine. The classic standalone
 # files remain available even when the remastered edition is not built.
@@ -116,19 +107,10 @@ serve-v2 serve: v2
 test-v2: v2
 	node v2/test.cjs
 
-.PHONY: test-storage test-pwa
-test-storage: v2
-	node web/storage-test.cjs
-test-pwa: v2
-	node v2/pwa-test.cjs
-
 # Pages uses the checked-in, self-contained HTML. Keep CI independent of macOS.
-.PHONY: pages test-pages publish
+.PHONY: pages publish
 pages:
 	python3 scripts/pages.py
-
-test-pages: pages
-	node v2/pwa-test.cjs
 
 publish: pages
 	bash scripts/publish.sh

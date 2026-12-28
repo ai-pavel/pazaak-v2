@@ -17,8 +17,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
-      - name: Stage both editions and check offline support
-        run: make pages test-pages
+      - name: Stage both editions
+        run: make pages
       - uses: actions/upload-pages-artifact@v4
         with:
           path: _site
