@@ -23,9 +23,13 @@ def uri(path, mime):
 
 payload = {
     'wasm': encode(gzip.compress((root/'web/game.wasm').read_bytes(), mtime=0)),
+    'scene': uri(here/'assets/lounge-cold.png', 'image/png'),
     'music': uri(here/"assets/Smuggler's Moon.mp3", 'audio/mpeg'),
-    'scene': uri(here/'assets/lounge.png', 'image/png'),
 }
+for f in res.glob('PZ_*.bmp'):
+    if f.stem != 'PZ_BG_MENU':
+        png = subprocess.check_output(['magick',str(f),'-strip','png:-'])
+        payload[f.stem[3:]] = 'data:image/png;base64,' + encode(png)
 for f in res.glob('*.wav'):
     if f.stem != 'mus_a_503':
         payload[f.stem] = uri(f, 'audio/wav')

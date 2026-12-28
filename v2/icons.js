@@ -20,3 +20,13 @@ function icon(id){
   return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+paths[id]+'"/></svg>'
 }
 const emblem='<svg class="emblem" viewBox="0 0 60 48" aria-hidden="true"><path d="M18 38 5 34 14 5l9 3m19 30 13-4L46 5l-9 3M20 11h20v32H20zM30 19l6 8-6 8-6-8z"/><path fill="currentColor" d="m30 25 1.5 2-1.5 2-1.5-2z"/></svg>';
+
+const modePaths={
+  quick:'M55 21 35 54H49L44 79 66 44H51Z',
+  bet:'M28 43a22 9 0 1 0 44 0a22 9 0 1 0-44 0v15a22 9 0 0 0 44 0V43M28 51a22 9 0 0 0 44 0M50 39l6 4-6 4-6-4Z',
+  league:'M30 67V52H43V36H57V47H70V67ZM43 52V67M57 47V67M50 22l4 5-4 5-4-5Z',
+  cup:'M36 32H64Q64 57 50 59Q36 57 36 32ZM36 37H28Q28 52 41 52M64 37H72Q72 52 59 52M50 59V68M39 69H61'
+};
+function modeArt(id){
+  return `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="39" opacity=".38"/><circle cx="50" cy="50" r="34" stroke-dasharray="1 4"/><path d="${modePaths[id]}" stroke-width="2.4" stroke-linejoin="round"/></svg>`
+}

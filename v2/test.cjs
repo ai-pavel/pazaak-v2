@@ -22,6 +22,12 @@ async function load(profile,source=html){
 }
 (async()=>{
  const {w,d,click,save,p}=await load();
+ function portraits(doc,selector,count){
+   const images=doc.querySelectorAll(selector+' .avatar');
+   assert.equal(images.length,count,selector);
+   for(const img of images)assert.match(img.src,/^data:image\/png;base64,/);
+ }
+ assert.equal(d.querySelectorAll('.choices .mode').length,4);
  const text=()=>d.querySelector('main').textContent;
  assert.match(text(),/Quick play/);
  assert.equal(d.querySelector('footer a').getAttribute('href'),'pazaak-v1/index.html');
@@ -61,6 +67,10 @@ async function load(profile,source=html){
  const start=p();click('lang');assert.deepEqual(p(),start);
  assert.doesNotMatch(text(),/[а-яё]/i);
  assert.equal(d.querySelectorAll('.board .card').length,5);
+ assert.equal(d.querySelectorAll('.board .back').length,4);
+ for(const art of ['BG_GAME','CARD_BACK','CARD_GEN','CARD_POS','CARD_NEG','CARD_DBLPOS','CARD_DBLNEG','CARD_GOLD','ROT_PN','ROT_NOM','WIN']){
+   assert.ok(d.documentElement.style.getPropertyValue('--'+art).includes('data:image/png'),art);
+ }
  click('home');assert.equal(warned(),false);click('mode:0');assert.equal(warned(),true);assert.deepEqual(p(),start);
  click('play:0');if(d.querySelector('[data-do="pass"]'))click('pass');
  for(let j=0;j<80&&d.querySelector('.board');j++){
@@ -68,14 +78,18 @@ async function load(profile,source=html){
     click(d.querySelector('[data-do="pass"]')?'pass':'next')
  }
  assert.ok(d.querySelector('.home'));
- click('mode:1');click('rival:3');
+ click('mode:1');portraits(d,'.rivals',15);click('rival:3');
  const input=d.querySelector('#stake');input.value='150';input.dispatchEvent(new w.Event('input',{bubbles:true}));
  click('enter');assert.equal(p().credits,850);assert.equal(p().runs['Партия'].order[1],3);
- click('next');click('home');click('mode:2');click('enter');click('start');click('next');click('lang');
+ portraits(d,'.board',2);
+ click('next');click('home');click('mode:1');portraits(d,'.pair',2);
+ click('home');click('mode:2');portraits(d,'.roster',16);
+ click('enter');portraits(d,'.columns',16);click('start');portraits(d,'.board',2);
+ click('next');click('lang');
  const saved=save();w.close();
  const l=await load(saved);assert.deepEqual(l.p(),JSON.parse(saved).profile);assert.equal(l.d.documentElement.lang,'ru');
- l.click('mode:2');l.click('start');l.click('home');l.click('mode:3');assert.ok(!l.d.querySelector('[data-do="enter"]'));
+ l.click('mode:2');portraits(l.d,'.columns',16);l.click('start');l.click('home');l.click('mode:3');assert.ok(!l.d.querySelector('[data-do="enter"]'));
  const rich=JSON.parse(saved);rich.profile.credits=5000;l.w.close();
- const t=await load(JSON.stringify(rich));t.click('mode:3');t.click('enter');assert.equal(t.p().credits,0);t.click('start');t.click('pass');t.click('home');t.click('stats');t.w.close();
+ const t=await load(JSON.stringify(rich));t.click('mode:3');portraits(t.d,'.roster',16);t.click('enter');portraits(t.d,'.tree',16);assert.equal(t.p().credits,0);t.click('start');portraits(t.d,'.board',2);t.click('pass');t.click('home');t.click('stats');t.w.close();
  console.log('V2 OK: both languages, credits, audio assets, classic links, deck, match, wager, league, reload, cup, stats');
 })().catch(e=>{console.error(e);process.exitCode=1})

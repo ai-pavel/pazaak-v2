@@ -97,7 +97,7 @@ V2_OUTPUTS := $(addprefix site/,pazaak-v1/index.html $(PWA_FILES)) $(addprefix _
 ifneq ($(words $(wildcard $(V2_OUTPUTS))),$(words $(V2_OUTPUTS)))
 .PHONY: site/index.html
 endif
-site/index.html: $(HTML) assets/social-preview.jpg v2/manifest.webmanifest v2/sw.js v2/icon.svg v2/build.py v2/page.html v2/style.css v2/app.js v2/icons.js v2/assets/lounge.png v2/assets/Smuggler's\ Moon.mp3 $(wildcard recovery/bitmaps/NPC_*.bmp) recovery/bitmaps/PLR_AVAT_01.bmp
+site/index.html: $(HTML) assets/social-preview.jpg v2/manifest.webmanifest v2/sw.js v2/icon.svg v2/build.py v2/page.html v2/style.css v2/app.js v2/icons.js v2/assets/lounge-cold.png v2/assets/Smuggler's\ Moon.mp3 $(wildcard recovery/bitmaps/NPC_*.bmp) recovery/bitmaps/PLR_AVAT_01.bmp
 	python3 v2/build.py
 
 serve-v2 serve: v2
