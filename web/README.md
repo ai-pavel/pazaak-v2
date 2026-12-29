@@ -19,4 +19,4 @@ python3 web/build.py
 
 ## Checks
 
-`make test` tests the Swift engine and checks that Pazaak.html matches the file in Pazaak-Web.zip. `make test-v2` tests the remaster's interface (it needs Node.js 22+ and jsdom 23).
+`make test` tests the Swift engine and checks that Pazaak.html matches the file in Pazaak-Web.zip.

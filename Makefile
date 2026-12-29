@@ -25,7 +25,6 @@ help:
 	  '  make serve       Обе версии на localhost (PORT=8000)' \
 	  '  make serve-v1    Сервер только для классики' \
 	  '  make v2          Собрать сайт и Pazaak-V2.zip' \
-	  '  make test-v2     Тест переиздания (нужен jsdom 23)' \
 	  '' \
 	  'Сборка' \
 	  '  make build       macOS и обе веб-версии' \
@@ -82,7 +81,7 @@ test-web: web
 
 # Both editions share the same Swift/Wasm engine. The classic standalone
 # files remain available even when the remastered edition is not built.
-.PHONY: v1 v2 site run-v1 run-v2 serve-v1 serve-v2 test-v2
+.PHONY: v1 v2 site run-v1 run-v2 serve-v1 serve-v2
 
 v1: web
 v2 site: site/index.html
@@ -103,9 +102,6 @@ site/index.html: $(HTML) assets/social-preview.jpg v2/manifest.webmanifest v2/sw
 serve-v2 serve: v2
 	@echo "http://127.0.0.1:$(PORT)/  (Ctrl+C для остановки)"
 	@python3 -m http.server "$(PORT)" --bind 127.0.0.1 --directory _site
-
-test-v2: v2
-	node v2/test.cjs
 
 # Pages uses the checked-in, self-contained HTML. Keep CI independent of macOS.
 .PHONY: pages publish

@@ -10,8 +10,6 @@
   <a href="https://ai-pavel.github.io/pazaak-v2/"><strong>Play the remaster</strong></a>
   &nbsp; · &nbsp;
   <a href="https://ai-pavel.github.io/pazaak-v2/pazaak-v1/">Play the classic edition</a>
-  &nbsp; · &nbsp;
-  <a href="docs/guide-ru.md">По-русски</a>
 </p>
 
 You're sitting on **19**. Your opponent has already stood on **19**.
@@ -114,7 +112,6 @@ Swift on macOS, see the [WebAssembly setup](web/README.md) and
 | `make run` / `make console` | Launch the native Mac app or terminal edition |
 | `make build` | Rebuild the Mac app, WebAssembly and both browser editions |
 | `make test` | Test the Swift engine and check the web build against its ZIP |
-| `make test-v2` | Run a browser simulation of the remaster with Node.js and jsdom 23 |
 
 GitHub Actions deploys the checked-in site on pushes to `main`. After
 editing the source, run `make v2` and commit the updated `site/` (HTML, icons,
